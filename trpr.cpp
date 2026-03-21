@@ -3497,7 +3497,7 @@ int main(int argc, char* argv[])
             flowNumber++;
             double lossFraction = nextFlow->LossFraction2();
             if (lossFraction < 0.0) lossFraction = 1.0;  // assume total loss for no data
-            double weight = (theTime - nextFlow->LossWindowStart2()) / windowSize;
+            double weight = (nextFlow->LossWindowEnd2() - nextFlow->LossWindowStart2()) / windowSize;
             nextFlow->UpdateSummary(lossFraction, weight);
             if (realTime)
             {
